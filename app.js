@@ -94,6 +94,7 @@ function render(data) {
   $("skipped").hidden = !data.skipped_rows;
 
   $("rows").replaceChildren(...data.subscriptions.map(buildRow));
+  [...$("rows").children].forEach((row, i) => row.style.setProperty("--order", Math.min(i, 12)));
   $("table-wrap").hidden = count === 0;
   $("empty").hidden = count > 0;
   $("results").hidden = false;
@@ -116,15 +117,18 @@ const analyze = window.analyzeFile || analyzeOnServer;
 async function upload(file) {
   const id = ++latestUpload;
   $("results").hidden = true;
+  drop.classList.remove("busy");
   $("drop-title").textContent = PROMPT;
   if (!file.size) return setStatus("That file is empty. Choose the CSV you exported from your bank.", true);
   if (file.size > MAX_BYTES) return setStatus("That file is larger than 10 MB. Export a shorter date range.", true);
   setStatus(`Reading ${file.name}…`);
+  drop.classList.add("busy");
 
   try {
     const data = await analyze(file);
     if (id !== latestUpload) return; // a newer file replaced this one
     render(data);
+    window.onResults?.(data); // save.js, on the published site with accounts
     const count = data.subscriptions.length;
     $("summary").textContent = count
       ? `Found ${count} ${count === 1 ? "subscription" : "subscriptions"} in ${file.name}.` : "";
@@ -139,6 +143,8 @@ async function upload(file) {
       ? "Couldn't reach the server. Check that it is still running, then try again."
       : "Something went wrong while reading the file.";
     setStatus(expected ? error.message : fallback, true);
+  } finally {
+    if (id === latestUpload) drop.classList.remove("busy");
   }
 }
 
