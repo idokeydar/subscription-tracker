@@ -2,69 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About and privacy policy | Subscription Tracker</title>
-  <meta name="description" content="How Subscription Tracker finds the recurring charges in your card statement, what it can miss, and what happens to your file.">
-  <meta name="theme-color" content="#0b0603">
-  <link rel="icon" href="/subscription-tracker/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/subscription-tracker/style.css">
+  <title>Subscription Tracker has moved</title>
+  <link rel="canonical" href="https://feepug.github.io/about">
+  <script>
+    // Forget any sign-in kept for this old address, then go to the same page at the new one.
+    try { localStorage.removeItem("sb-qgkhizwcerltqtkjoqdj-auth-token"); } catch {}
+    location.replace("https://feepug.github.io/about" + location.hash);
+  </script>
+  <meta http-equiv="refresh" content="0; url=https://feepug.github.io/about">
 </head>
-<body>
-  <main class="page columns" data-reveal>
-    <a class="logo" href="/subscription-tracker/">Subscription Tracker</a>
-
-    <h1>Find the subscriptions you forgot you pay for</h1>
-    <p class="lead">Give it the transaction file from your credit card. It picks out the charges that keep coming back and shows what each one costs you per month and per year.</p>
-    <a class="drop" href="/subscription-tracker/">Open the tracker</a>
-    <img class="wide" src="/subscription-tracker/hero.webp" srcset="/subscription-tracker/hero-small.webp 1400w, /subscription-tracker/hero.webp 2400w" sizes="100vw" width="2400" height="1440" alt="The tracker's results on a laptop: $291.03 per month, $3,492.32 per year, and a list of services with their costs.">
-
-    <h2>How to use it</h2>
-    <ol class="steps">
-      <li><h3>Get your file</h3><p>On your bank's website, open your card's activity and export or download it as CSV. Pick a range of at least three months. A full year also catches yearly plans.</p></li>
-      <li><h3>Drop it in</h3><p>Chase, Amex and Citi files work as they are. Other banks work too if the file has date, description and amount columns.</p></li>
-      <li><h3>Read the list</h3><p>The most expensive subscription comes first, with its last charge and the date to expect the next one.</p></li>
-    </ol>
-
-    <h2>What the colors mean</h2>
-    <dl class="key-list">
-      <div><dt class="high">Red</dt><dd>More than $50 a month</dd></div>
-      <div><dt class="mid">Yellow</dt><dd>$20 to $50 a month</dd></div>
-      <div><dt class="low">Green</dt><dd>Less than $20 a month</dd></div>
-    </dl>
-
-    <h2>How it decides</h2>
-    <p>A charge counts as a subscription when the same company bills a similar amount at least three times, about a month or a year apart. For yearly plans from services it knows, one charge is enough.</p>
-    <p>It leaves out refunds, card payments, groceries, gas and restaurants. A subscription with no recent charge is marked as possibly cancelled and not added to your totals.</p>
-    <p>It can still miss a subscription or list something that isn't one, and the next charge dates are estimates. Check your statement before you cancel or dispute anything. The results are not financial advice.</p>
-    <p>Only use statements that you have the right to use. Company names belong to their owners, and this site is not connected to them.</p>
-
-    <section id="privacy">
-      <h2>Privacy policy</h2>
-      <p>Last updated December 31, 2026</p>
-
-      <h3>Your statement</h3>
-      <p>Your file never leaves your device. The page reads it inside your browser, and that page is blocked from sending data anywhere. Reloading it clears your results.</p>
-
-      <h3>If you create an account</h3>
-      <p>An account is optional. If you press Save, the names, prices and dates in your results wait in this browser until you sign in, then move to your account. Your statement itself is never uploaded.</p>
-      <p>We store your email address, a scrambled form of your password, the subscriptions you save, any feedback you send, and how many subscriptions you import. When you sign in, the account system also records the time, your network address and your browser type, to keep accounts secure. We use this to show you your list and to improve the site.</p>
-      <p>Other visitors can't see any of it. The site's owner sees totals, the most saved service names, and feedback with the email address that sent it. The owner also manages the database, so could technically open what is stored there.</p>
-
-      <h3>Cookies, tracking and other companies</h3>
-      <p>This site sets no cookies and has no ads. After you sign in, your browser keeps a sign-in token until you sign out. We do not sell your information or share it for advertising.</p>
-      <p>Supabase runs the accounts and the database for us, as described in <a href="https://supabase.com/privacy">Supabase's privacy policy</a>. GitHub hosts the site and can log the network address of visitors, as described in <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</p>
-
-      <h3>Deleting your data</h3>
-      <p>You can remove single subscriptions at any time. "Delete my account" at the bottom of your list deletes your account, your list and your feedback. Short-term security logs and backups at Supabase can keep traces for a while longer.</p>
-    </section>
-  </main>
-
-  <footer>
-    <p>© <span id="year">2026</span> Subscription Tracker</p>
-    <a href="/subscription-tracker/about#privacy">Privacy policy</a>
-  </footer>
-  <script src="/subscription-tracker/site.js"></script>
-</body>
+<body><p>Subscription Tracker has moved to <a href="https://feepug.github.io/about">feepug.github.io</a>.</p></body>
 </html>
