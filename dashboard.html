@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://qgkhizwcerltqtkjoqdj.supabase.co; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your subscriptions | Subscription Tracker</title>
+  <meta name="description" content="Your saved subscriptions.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b0603">
+  <link rel="icon" href="/subscription-tracker/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/subscription-tracker/style.css">
+  <link rel="stylesheet" href="/subscription-tracker/account.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="logo" href="/subscription-tracker/">Subscription Tracker</a>
+    <nav><a id="admin-link" href="/subscription-tracker/admin" hidden>Admin</a><button id="sign-out" class="link">Sign out</button></nav>
+  </header>
+
+  <!-- account.js shows this after it finds a session. -->
+  <main id="content" class="page" hidden>
+    <h1>Your subscriptions</h1>
+    <p id="message" class="message" role="status"></p>
+    <dl id="totals" class="totals"></dl>
+    <div id="table-wrap" class="table-wrap" tabindex="0" role="region" aria-label="Your subscriptions">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Service</th>
+            <th scope="col" class="num">Monthly</th>
+            <th scope="col" class="num">Annual</th>
+            <th scope="col">Billed</th>
+            <th scope="col">Next renewal</th>
+            <th scope="col"><span class="hidden-text">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p id="empty" hidden>Nothing saved yet. Add one below, or <a href="/subscription-tracker/">find them in a statement</a>.</p>
+
+    <h2 id="form-title">Add a subscription</h2>
+    <form id="edit" class="form wide-form">
+      <label>Name <input name="name" maxlength="200" required></label>
+      <label>Website <input name="url" type="url" maxlength="2000" placeholder="https://"></label>
+      <label>Price <input name="price" type="number" min="0" max="10000000" step="0.01" inputmode="decimal" required></label>
+      <label>Currency <input name="currency" value="USD" pattern="[A-Za-z]{3}" maxlength="3" title="Three letters, such as USD" required></label>
+      <label>Billed
+        <select name="billing_cycle">
+          <option value="weekly">Weekly</option>
+          <option value="monthly" selected>Monthly</option>
+          <option value="quarterly">Every 3 months</option>
+          <option value="yearly">Yearly</option>
+        </select>
+      </label>
+      <label>Next renewal <input name="next_renewal" type="date"></label>
+      <label>Category <input name="category" maxlength="100"></label>
+      <label>Notes <textarea name="notes" rows="3" maxlength="2000"></textarea></label>
+      <div class="actions">
+        <button class="drop">Save</button>
+        <button id="cancel" type="button" class="link" hidden>Cancel</button>
+      </div>
+    </form>
+
+    <h2>Send feedback</h2>
+    <form id="feedback" class="form">
+      <label>What should be better? <textarea name="message" rows="3" maxlength="2000" required></textarea></label>
+      <button class="drop">Send</button>
+      <p id="feedback-message" class="message" role="status"></p>
+    </form>
+
+    <h2>Delete account</h2>
+    <p>This removes your account, your list and your feedback for good.</p>
+    <button id="delete-account" class="link danger">Delete my account</button>
+  </main>
+
+  <footer>
+    <p>© <span id="year">2026</span> Subscription Tracker</p>
+    <a href="/subscription-tracker/about#privacy">Privacy policy</a>
+  </footer>
+  <script src="/subscription-tracker/site.js"></script>
+  <script src="/subscription-tracker/config.js"></script>
+  <script src="/subscription-tracker/supabase.js"></script>
+  <script src="/subscription-tracker/account.js"></script>
+  <script src="/subscription-tracker/dashboard.js"></script>
+</body>
+</html>

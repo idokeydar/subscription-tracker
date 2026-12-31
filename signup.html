@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://qgkhizwcerltqtkjoqdj.supabase.co; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create an account | Subscription Tracker</title>
+  <meta name="description" content="Create an account to keep your subscription list and open it on any device.">
+  <meta name="theme-color" content="#0b0603">
+  <link rel="icon" href="/subscription-tracker/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/subscription-tracker/style.css">
+  <link rel="stylesheet" href="/subscription-tracker/account.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="logo" href="/subscription-tracker/">Subscription Tracker</a>
+  </header>
+
+  <main class="page">
+    <h1>Create an account</h1>
+    <form id="auth" class="form">
+      <label>Email <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+      <label>Password <input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+      <button class="drop">Create account</button>
+      <p id="message" class="message" role="status"></p>
+    </form>
+    <p>Already have one? <a href="/subscription-tracker/login">Sign in</a>. How your data is used: <a href="/subscription-tracker/about#privacy">privacy policy</a>.</p>
+  </main>
+
+  <footer>
+    <p>© <span id="year">2026</span> Subscription Tracker</p>
+    <a href="/subscription-tracker/about#privacy">Privacy policy</a>
+  </footer>
+  <script src="/subscription-tracker/site.js"></script>
+  <script src="/subscription-tracker/config.js"></script>
+  <script src="/subscription-tracker/supabase.js"></script>
+  <script src="/subscription-tracker/account.js"></script>
+  <script src="/subscription-tracker/auth.js"></script>
+</body>
+</html>

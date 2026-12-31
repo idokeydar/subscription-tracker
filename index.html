@@ -55,15 +55,23 @@
       No subscriptions found. Try a CSV that covers at least three months.
     </p>
     <p id="skipped" hidden></p>
+    <div id="save" hidden>
+      <button id="save-button" class="drop">Save to my account</button>
+      <p id="save-message" role="status"></p>
+    </div>
   </main>
 
   <footer>
     <p>© <span id="year">2026</span> Subscription Tracker</p>
-    <a href="/subscription-tracker/about">About and privacy</a>
+    <nav>
+      <a href="/subscription-tracker/dashboard">My subscriptions</a>
+      <a href="/subscription-tracker/about">About and privacy</a>
+    </nav>
   </footer>
   <script src="/subscription-tracker/site.js"></script>
   <script src="/subscription-tracker/detector.js"></script>
   <script src="/subscription-tracker/app.js"></script>
+  <script src="/subscription-tracker/save.js"></script>
   <script src="/subscription-tracker/hero.js"></script>
 </body>
 </html>
