@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Subscription Tracker: find recurring charges in your card statement</title>
+  <meta name="description" content="Upload a Chase, Amex or Citi CSV to see every subscription you pay for, what it costs per month and year, and when it charges next. Your file never leaves your device.">
+  <meta name="theme-color" content="#0b0603">
+  <link rel="icon" href="/subscription-tracker/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/subscription-tracker/name.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/subscription-tracker/style.css">
+</head>
+<body>
+  <header class="hero">
+    <img id="photo" class="photo" src="/subscription-tracker/hero.webp" srcset="/subscription-tracker/hero-small.webp 1400w, /subscription-tracker/hero.webp 2400w" sizes="max(100vw, 167vh)" alt="A laptop beside a cup of coffee, showing a list of subscriptions and their cost.">
+    <div class="grid">
+      <h1><a id="name" href="/subscription-tracker/about" aria-label="Subscription Tracker: about this site">Subscription Tracker</a></h1>
+      <div class="upload">
+        <p>See every subscription hiding in your Chase, Amex or Citi statement.</p>
+        <label id="drop" class="drop">
+          <input id="file" type="file" accept=".csv,text/csv">
+          <span id="drop-title">Choose or drop a CSV</span>
+        </label>
+        <p id="status" class="status" role="status"></p>
+      </div>
+    </div>
+  </header>
+
+  <main id="results" hidden>
+    <p id="summary" role="status"></p>
+    <dl class="totals">
+      <div><dt>Per month</dt><dd id="total-monthly" class="key"></dd></div>
+      <div><dt>Per year</dt><dd id="total-annual"></dd></div>
+    </dl>
+
+    <div id="table-wrap" class="table-wrap" tabindex="0" role="region" aria-label="All subscriptions">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Service</th>
+            <th scope="col" class="num">Monthly</th>
+            <th scope="col" class="num">Annual</th>
+            <th scope="col">Frequency</th>
+            <th scope="col">Last charge</th>
+            <th scope="col">Next charge</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+
+    <p id="empty" hidden>
+      No subscriptions found. Try a CSV that covers at least three months.
+    </p>
+    <p id="skipped" hidden></p>
+  </main>
+
+  <footer>
+    <p>© <span id="year">2026</span> Subscription Tracker</p>
+    <a href="/subscription-tracker/about">About and privacy</a>
+  </footer>
+  <script src="/subscription-tracker/site.js"></script>
+  <script src="/subscription-tracker/detector.js"></script>
+  <script src="/subscription-tracker/app.js"></script>
+</body>
+</html>
