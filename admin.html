@@ -3,14 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Subscription Tracker has moved</title>
-  <link rel="canonical" href="https://feepug.github.io/admin">
+  <title>This site is now GoldBill</title>
+  <link rel="canonical" href="https://goldbillapp.github.io/">
   <script>
-    // Forget any sign-in kept for this old address, then go to the same page at the new one.
-    try { localStorage.removeItem("sb-qgkhizwcerltqtkjoqdj-auth-token"); } catch {}
-    location.replace("https://feepug.github.io/admin" + location.hash);
+    // Forget what the old accounts left in this browser, then go to the new address.
+    try {
+      localStorage.removeItem("sb-qgkhizwcerltqtkjoqdj-auth-token");
+      localStorage.removeItem("subscription-tracker:subscriptions");
+    } catch {}
+    location.replace("https://goldbillapp.github.io/");
   </script>
-  <meta http-equiv="refresh" content="0; url=https://feepug.github.io/admin">
+  <meta http-equiv="refresh" content="0; url=https://goldbillapp.github.io/">
 </head>
-<body><p>Subscription Tracker has moved to <a href="https://feepug.github.io/admin">feepug.github.io</a>.</p></body>
+<body><p>This site is now GoldBill, at <a href="https://goldbillapp.github.io/">goldbillapp.github.io</a>.</p></body>
 </html>
